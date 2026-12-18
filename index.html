@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Who captures the AI dividend</title>
-<meta name="claude:search" content="An open calculator showing where the labour cost removed by AI goes, seen from three seats: the buyer of a service, the people doing the work, and the provider. Each view takes the figures that seat can observe and returns a split, a reconciliation table and questions to ask. The buyer view includes a sample-size check for testing AI output. All default values are synthetic. Also known as an AI savings split or AI value capture model.">
+<meta name="claude:search" content="An open calculator showing where the labour cost removed by AI goes, seen from three seats: a small organisation buying an AI-enabled service, the people doing the work, and the provider. Each view takes the figures that seat can observe and returns a split, a reconciliation table and questions to ask. The buyer view includes a sample-size check for testing AI output. All default values are synthetic. Also known as an AI savings split or AI value capture model.">
 <style>
 /* Plan: an audit working paper. Pick a seat, enter what that seat can see, read the split and its casting check. */
 :root{
@@ -48,6 +48,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 <header class="head">
   <h1>Who captures the AI dividend</h1>
   <p>When AI takes over part of a service, the labour cost it removes does not vanish. It is paid out again: to AI vendors, to the people who check the output, to the buyer, to workers and to the provider. Pick your seat, enter what you can see from it, and find out what to ask for.</p>
+  <p>The buyer's view is written for small organisations that buy AI-enabled services and cannot see what the vendor saves. It works from your invoice, the vendor's own claim and a count of the hours your staff spend fixing the output.</p>
   <span class="tag">Illustrative model. Every default value is synthetic and describes no real organisation.</span>
 </header>
 <nav class="tabs" aria-label="Choose your seat">
@@ -122,21 +123,21 @@ tfoot td{font-weight:500;border-bottom:0}
   <div class="group">
     <h3>Your invoice</h3>
     <div class="field">
-      <span class="row"><label for="b-old">Price per year before AI</label><input type="number" id="b-old" min="0" step="1000" value="1000000"></span>
+      <span class="row"><label for="b-old">Price per year before AI</label><input type="number" id="b-old" min="0" step="1000" value="120000"></span>
       <small>Any currency. All results use the same unit.</small>
     </div>
     <div class="field">
       <span class="row"><label for="b-cut">Price cut you received</label><output id="b-cut-o"></output></span>
-      <input type="range" id="b-cut" min="0" max="40" step="1" value="5">
+      <input type="range" id="b-cut" min="0" max="40" step="1" value="10">
     </div>
   </div>
   <div class="group">
     <h3>Your own staff</h3>
     <div class="field">
-      <span class="row"><label for="b-hours">Hours a week spent checking or fixing the output</label><input type="number" id="b-hours" min="0" step="1" value="12"></span>
+      <span class="row"><label for="b-hours">Hours a week spent checking or fixing the output</label><input type="number" id="b-hours" min="0" step="1" value="4"></span>
     </div>
     <div class="field">
-      <span class="row"><label for="b-rate">Cost of one hour of their time</label><input type="number" id="b-rate" min="0" step="1" value="40"></span>
+      <span class="row"><label for="b-rate">Cost of one hour of their time</label><input type="number" id="b-rate" min="0" step="1" value="30"></span>
     </div>
   </div>
   <div class="group">

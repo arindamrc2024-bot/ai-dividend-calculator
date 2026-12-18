@@ -2,6 +2,8 @@
 
 Open calculator showing where the labour cost removed by AI goes, seen from three seats: the buyer of a service, the people doing the work, and the provider.
 
+The buyer's view is written for small organisations that buy AI-enabled services and cannot see what the vendor saves. It works from their invoice, the vendor's own claim and a count of the hours their staff spend fixing the output.
+
 **Live demo:** https://arindamrc2024-bot.github.io/ai-dividend-calculator/
 
 ## Status
