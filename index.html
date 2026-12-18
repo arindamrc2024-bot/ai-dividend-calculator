@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Who captures the AI dividend</title>
+<meta name="claude:search" content="An open calculator showing where the labour cost removed by AI goes, seen from three seats: the buyer of a service, the people doing the work, and the provider. Each view takes the figures that seat can observe and returns a split, a reconciliation table and questions to ask. The buyer view includes a sample-size check for testing AI output. All default values are synthetic. Also known as an AI savings split or AI value capture model.">
+<style>
+/* Plan: an audit working paper. Pick a seat, enter what that seat can see, read the split and its casting check. */
+:root{
+  --page:#f4f6f8; --surface:#ffffff; --ink:#16202b; --ink-2:#5a6672; --line:#dfe4ea; --accent:#1b64be;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --rest:#aab2bb;
+  --on-s1:#fff; --on-s2:#fff; --on-s3:#fff; --on-s4:#0b0b0b; --on-s5:#fff; --on-rest:#0b0b0b;
+  --good:#006c10; --crit:#dc3c3d;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --page:#0d1116; --surface:#191919; --ink:#eef1f4; --ink-2:#9aa4ae; --line:#2e353d; --accent:#6aabf1;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --rest:#4d5660; --on-s4:#fff; --on-rest:#fff; --good:#53c556; --crit:#eb6263;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --page:#0d1116; --surface:#191919; --ink:#eef1f4; --ink-2:#9aa4ae; --line:#2e353d; --accent:#6aabf1;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --rest:#4d5660; --on-s4:#fff; --on-rest:#fff; --good:#53c556; --crit:#eb6263;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.5 var(--sans)}
+h1,h2,h3{text-wrap:balance;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:22px}
+.head h1{font-size:28px;font-weight:600;letter-spacing:-.01em}
+.head p{margin:8px 0 0;max-width:68ch;color:var(--ink-2)}
+.tag{display:inline-block;margin-top:12px;padding:3px 9px;border:1px solid var(--line);border-radius:3px;font:500 12px/1.4 var(--mono);color:var(--ink-2);background:var(--surface)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tabs a{padding:9px 14px;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--page);color:var(--ink-2);font-weight:500;text-decoration:none}
+.tabs a:hover{color:var(--accent)}
+.tabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+.tabs .second{margin-left:auto}
+@media (max-width:620px){.tabs .second{margin-left:0}}
+</style>
+<div class="wrap">
+<header class="head">
+  <h1>Who captures the AI dividend</h1>
+  <p>When AI takes over part of a service, the labour cost it removes does not vanish. It is paid out again: to AI vendors, to the people who check the output, to the buyer, to workers and to the provider. Pick your seat, enter what you can see from it, and find out what to ask for.</p>
+  <span class="tag">Illustrative model. Every default value is synthetic and describes no real organisation.</span>
+</header>
+<nav class="tabs" aria-label="Choose your seat">
+  <a href="#buyer" id="tab-buyer" aria-current="page">I buy the service</a>
+  <a href="#workers" id="tab-workers">I do the work</a>
+  <a href="#provider" id="tab-provider" class="second">Provider's view</a>
+</nav>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.panel h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.panel .sub{margin:4px 0 14px;color:var(--ink-2);font-size:13.5px}
+.inputs{display:flex;flex-direction:column;gap:16px}
+.group{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.group h3{font-size:14px;font-weight:600}
+.group h3 em{font-style:normal;font-weight:500;color:var(--ink-2)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.field label{font-size:13.5px}
+.field output{font:500 13.5px var(--mono);font-variant-numeric:tabular-nums}
+.field small{color:var(--ink-2);font-size:12px;line-height:1.35}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0;cursor:pointer}
+input[type=number]{width:118px;flex:none;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--page);color:var(--ink);text-align:right;font:500 13.5px var(--mono)}
+.btn{padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--page);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.results{display:flex;flex-direction:column;gap:22px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile .l{font-size:12.5px;color:var(--ink-2)}
+.tile .v{font:600 24px/1.2 var(--sans)}
+.tile .d{font-size:12.5px;color:var(--ink-2)}
+.status{display:none;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--crit);border-left-width:4px;border-radius:4px;background:var(--surface);font-size:14px}
+.status.on{display:flex}
+.status b{color:var(--crit);white-space:nowrap}
+.bar{display:flex;gap:2px;height:28px;width:100%}
+.seg{min-width:0;border-radius:4px;display:flex;align-items:center;padding-left:7px;font:500 12px var(--mono);cursor:default;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 16px;padding:0;list-style:none;font-size:13px;color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+td .sw{display:inline-block;margin-right:7px}
+.tip{position:fixed;z-index:5;pointer-events:none;display:none;max-width:260px;padding:8px 10px;border-radius:4px;background:var(--ink);color:var(--surface);font-size:12.5px;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--ink-2);font-size:12.5px}
+td.n,tfoot td:not(:first-child){font-family:var(--mono)}
+tfoot td{font-weight:500;border-bottom:0}
+.tw{overflow-x:auto}
+.cast{margin:10px 0 0;font:500 12.5px var(--mono);color:var(--ink-2)}
+.cast .ok{color:var(--good)}.cast .bad{color:var(--crit)}
+.ask-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ask ol{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.notes h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.notes p,.notes li{font-size:13.5px;color:var(--ink-2);margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px}
+.notes code{font:500 12.5px var(--mono);color:var(--ink)}
+.sample{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:6px}
+.sample .answer{margin:6px 0 0;font-size:14px}
+.sample .answer b{font-family:var(--mono);font-weight:500}
+.foot{color:var(--ink-2);font-size:12.5px;max-width:80ch;margin:0}
+</style>
+
+<!-- ======================= BUYER VIEW ======================= -->
+<div class="grid" id="view-buyer">
+<section class="panel inputs" aria-label="What a buyer can see">
+  <h2>What you can see</h2>
+  <div class="group">
+    <h3>Your invoice</h3>
+    <div class="field">
+      <span class="row"><label for="b-old">Price per year before AI</label><input type="number" id="b-old" min="0" step="1000" value="1000000"></span>
+      <small>Any currency. All results use the same unit.</small>
+    </div>
+    <div class="field">
+      <span class="row"><label for="b-cut">Price cut you received</label><output id="b-cut-o"></output></span>
+      <input type="range" id="b-cut" min="0" max="40" step="1" value="5">
+    </div>
+  </div>
+  <div class="group">
+    <h3>Your own staff</h3>
+    <div class="field">
+      <span class="row"><label for="b-hours">Hours a week spent checking or fixing the output</label><input type="number" id="b-hours" min="0" step="1" value="12"></span>
+    </div>
+    <div class="field">
+      <span class="row"><label for="b-rate">Cost of one hour of their time</label><input type="number" id="b-rate" min="0" step="1" value="40"></span>
+    </div>
+  </div>
+  <div class="group">
+    <h3>What the vendor told you</h3>
+    <div class="field">
+      <span class="row"><label for="b-claim">Share of the work AI now does</label><output id="b-claim-o"></output></span>
+      <input type="range" id="b-claim" min="0" max="90" step="1" value="35">
+    </div>
+  </div>
+  <div class="group">
+    <h3>Assumption <em>until the vendor discloses it</em></h3>
+    <div class="field">
+      <span class="row"><label for="b-labour">Labour as a share of the vendor's price</label><output id="b-labour-o"></output></span>
+      <input type="range" id="b-labour" min="20" max="90" step="1" value="60">
+      <small>You cannot see this. Ask for it. Until then, test a low and a high value.</small>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="tiles">
+    <div class="tile"><span class="l">Price cut on your invoice</span><span class="v" id="b-t-cut"></span><span class="d" id="b-t-cut-d"></span></div>
+    <div class="tile"><span class="l">Rework your own staff absorb</span><span class="v" id="b-t-rework"></span><span class="d" id="b-t-rework-d"></span></div>
+    <div class="tile"><span class="l">Your real saving</span><span class="v" id="b-t-real"></span><span class="d" id="b-t-real-d"></span></div>
+    <div class="tile"><span class="l">Labour cost the vendor removed (estimate)</span><span class="v" id="b-t-gross"></span><span class="d" id="b-t-gross-d"></span></div>
+  </div>
+  <div class="status" id="b-status" role="status"><b aria-hidden="true">&#9650; Paying more</b><span id="b-status-text"></span></div>
+
+  <div class="panel">
+    <h2>How much of the removed labour cost reached you</h2>
+    <p class="sub" id="b-sub"></p>
+    <div class="bar" id="b-bar" role="img"></div>
+    <ul class="legend" id="b-legend"></ul>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">Where it went</th><th scope="col">Per year</th><th scope="col">Share of labour cost removed</th></tr></thead>
+      <tbody id="b-body"></tbody>
+      <tfoot><tr><td>Labour cost removed (estimate)</td><td id="b-total"></td><td>100.0%</td></tr></tfoot>
+    </table></div>
+    <p class="cast" id="b-cast"></p>
+  </div>
+
+  <div class="panel ask">
+    <div class="ask-head"><h2>Questions to put to your vendor</h2><button type="button" class="btn" data-copy="b-ask">Copy questions</button></div>
+    <ol id="b-ask"></ol>
+  </div>
+
+  <div class="panel">
+    <h2>Test a sample yourself</h2>
+    <p class="sub">You do not need the vendor's figures to check quality. Pick items at random, judge each one right or wrong against a standard agreed beforehand, and count the errors.</p>
+    <div class="sample">
+      <div class="field">
+        <span class="row"><label for="s-rate">Highest error rate you can accept</label><output id="s-rate-o"></output></span>
+        <input type="range" id="s-rate" min="1" max="20" step="1" value="5">
+        <p class="answer" id="s-need"></p>
+      </div>
+      <div class="field">
+        <span class="row"><label for="s-n">Items you checked</label><input type="number" id="s-n" min="1" max="5000" step="1" value="59"></span>
+        <span class="row"><label for="s-k">Errors you found</label><input type="number" id="s-k" min="0" max="5000" step="1" value="0"></span>
+        <p class="answer" id="s-result"></p>
+      </div>
+    </div>
+    <p class="sub" style="margin:12px 0 0">Method: one-sided exact binomial bound at 95% confidence. It assumes a random sample from a large batch of outputs in one period.</p>
+  </div>
+</section>
+</div>
+
+<!-- ======================= WORKER VIEW ======================= -->
+<div class="grid" id="view-workers" hidden>
+<section class="panel inputs" aria-label="What the people doing the work can see">
+  <h2>What you can see</h2>
+  <div class="group">
+    <h3>The team before AI</h3>
+    <div class="field">
+      <span class="row"><label for="w-heads">People doing this work</label><input type="number" id="w-heads" min="0" step="1" value="20"></span>
+    </div>
+    <div class="field">
+      <span class="row"><label for="w-cost">Yearly cost of one person</label><input type="number" id="w-cost" min="0" step="1000" value="30000"></span>
+      <small>Pay plus employer costs. Any currency.</small>
+    </div>
+  </div>
+  <div class="group">
+    <h3>What AI changes</h3>
+    <div class="field">
+      <span class="row"><label for="w-auto">Share of the work AI now does</label><output id="w-auto-o"></output></span>
+      <input type="range" id="w-auto" min="0" max="90" step="1" value="35">
+    </div>
+    <div class="field">
+      <span class="row"><label for="w-review">Checking and fixing AI output</label><output id="w-review-o"></output></span>
+      <input type="range" id="w-review" min="0" max="100" step="1" value="20">
+      <small>New review work, as a share of the work AI took over.</small>
+    </div>
+  </div>
+  <div class="group">
+    <h3>What has been offered</h3>
+    <div class="field">
+      <span class="row"><label for="w-share">Share of the net saving going to workers</label><output id="w-share-o"></output></span>
+      <input type="range" id="w-share" min="0" max="100" step="1" value="10">
+      <small>Pay rises, retraining or redeployment funded from the saving.</small>
+    </div>
+  </div>
+  <div class="group">
+    <h3>Assumption <em>until the employer discloses it</em></h3>
+    <div class="field">
+      <span class="row"><label for="w-ai">AI running cost</label><output id="w-ai-o"></output></span>
+      <input type="range" id="w-ai" min="0" max="120" step="1" value="25">
+      <small>Models, compute and tooling, as a share of the labour cost removed.</small>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="tiles">
+    <div class="tile"><span class="l">Work AI took over</span><span class="v" id="w-t-gone"></span><span class="d">full-time roles' worth</span></div>
+    <div class="tile"><span class="l">Review work created</span><span class="v" id="w-t-kept"></span><span class="d">full-time roles' worth</span></div>
+    <div class="tile"><span class="l">Net work removed</span><span class="v" id="w-t-net"></span><span class="d" id="w-t-net-d"></span></div>
+    <div class="tile"><span class="l">Returns to labour</span><span class="v" id="w-t-back"></span><span class="d">of every 100 in labour cost removed</span></div>
+  </div>
+  <div class="status" id="w-status" role="status"><b aria-hidden="true">&#9650; No net saving</b><span id="w-status-text"></span></div>
+
+  <div class="panel">
+    <h2>Where the removed labour cost goes</h2>
+    <p class="sub" id="w-sub"></p>
+    <div class="bar" id="w-bar" role="img"></div>
+    <ul class="legend" id="w-legend"></ul>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">Recipient</th><th scope="col">Per year</th><th scope="col">Share of labour cost removed</th></tr></thead>
+      <tbody id="w-body"></tbody>
+      <tfoot><tr><td>Labour cost removed</td><td id="w-total"></td><td>100.0%</td></tr></tfoot>
+    </table></div>
+    <p class="cast" id="w-cast"></p>
+    <p class="sub" style="margin:12px 0 0">This counts work, not people. Redeployment, attrition and cuts in hours all change who is affected.</p>
+  </div>
+
+  <div class="panel ask">
+    <div class="ask-head"><h2>Questions to put to your employer</h2><button type="button" class="btn" data-copy="w-ask">Copy questions</button></div>
+    <ol id="w-ask"></ol>
+  </div>
+</section>
+</div>
+
+<!-- ======================= PROVIDER VIEW ======================= -->
+<div class="grid" id="view-provider" hidden>
+<section class="panel inputs" aria-label="Provider inputs">
+  <h2>Inputs</h2>
+  <div class="field">
+    <span class="row"><label>Sharing scenarios (synthetic)</label></span>
+    <div class="presets">
+      <button type="button" class="btn" data-preset="keep">Provider keeps it</button>
+      <button type="button" class="btn" data-preset="shared">Shared</button>
+      <button type="button" class="btn" data-preset="away">Competed away</button>
+    </div>
+  </div>
+  <div class="group">
+    <h3>The service before AI</h3>
+    <div class="field">
+      <span class="row"><label for="price">Contract value per year</label><input type="number" id="price" min="1000" step="1000" value="1000000"></span>
+    </div>
+    <div class="field">
+      <span class="row"><label for="margin">Provider operating margin</label><output id="margin-o"></output></span>
+      <input type="range" id="margin" min="0" max="40" step="1" value="12">
+    </div>
+    <div class="field">
+      <span class="row"><label for="labour">Labour share of cost</label><output id="labour-o"></output></span>
+      <input type="range" id="labour" min="20" max="95" step="1" value="70">
+    </div>
+  </div>
+  <div class="group">
+    <h3>What AI changes</h3>
+    <div class="field">
+      <span class="row"><label for="auto">Labour cost AI removes</label><output id="auto-o"></output></span>
+      <input type="range" id="auto" min="0" max="90" step="1" value="35">
+    </div>
+    <div class="field">
+      <span class="row"><label for="ai">AI running cost</label><output id="ai-o"></output></span>
+      <input type="range" id="ai" min="0" max="120" step="1" value="25">
+      <small>As a share of the labour cost removed.</small>
+    </div>
+    <div class="field">
+      <span class="row"><label for="review">Human review and rework</label><output id="review-o"></output></span>
+      <input type="range" id="review" min="0" max="100" step="1" value="20">
+      <small>As a share of the labour cost removed.</small>
+    </div>
+  </div>
+  <div class="group">
+    <h3>Who shares the net saving</h3>
+    <div class="field">
+      <span class="row"><label for="buyershare">Passed to the buyer in price</label><output id="buyershare-o"></output></span>
+      <input type="range" id="buyershare" min="0" max="100" step="1" value="40">
+    </div>
+    <div class="field">
+      <span class="row"><label for="workers">Shared with workers</label><output id="workers-o"></output></span>
+      <input type="range" id="workers" min="0" max="100" step="1" value="10">
+      <small>Buyer and worker shares cannot exceed 100% together.</small>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="tiles">
+    <div class="tile"><span class="l">Labour cost removed per year</span><span class="v" id="t-gross"></span><span class="d" id="t-gross-d"></span></div>
+    <div class="tile"><span class="l">Net saving after AI and review</span><span class="v" id="t-net"></span><span class="d" id="t-net-d"></span></div>
+    <div class="tile"><span class="l">Buyer's price</span><span class="v" id="t-price"></span><span class="d" id="t-price-d"></span></div>
+    <div class="tile"><span class="l">Provider operating margin</span><span class="v" id="t-margin"></span><span class="d" id="t-margin-d"></span></div>
+  </div>
+  <div class="status" id="status" role="status"><b aria-hidden="true">&#9650; No dividend</b><span id="status-text"></span></div>
+
+  <div class="panel">
+    <h2>Where the removed labour cost goes</h2>
+    <p class="sub" id="split-sub"></p>
+    <div class="bar" id="p-bar" role="img"></div>
+    <ul class="legend" id="p-legend"></ul>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">Recipient</th><th scope="col">Per year</th><th scope="col">Share of labour cost removed</th></tr></thead>
+      <tbody id="p-body"></tbody>
+      <tfoot><tr><td>Labour cost removed</td><td id="p-total"></td><td>100.0%</td></tr></tfoot>
+    </table></div>
+    <p class="cast" id="p-cast"></p>
+  </div>
+
+  <div class="panel">
+    <h2>If the buyer negotiates harder</h2>
+    <p class="sub" id="sens-sub"></p>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">Passed to buyer</th><th scope="col">Buyer's price change</th><th scope="col">Provider keeps per year</th><th scope="col">Provider margin</th></tr></thead>
+      <tbody id="sens-body"></tbody>
+    </table></div>
+  </div>
+</section>
+</div>
+
+<!-- ======================= METHOD ======================= -->
+<div class="panel notes">
+  <div>
+    <h3>One model, three seats</h3>
+    <ul>
+      <li><code>Removed = labour cost × share AI does</code></li>
+      <li><code>Net saving = removed − AI cost − review</code></li>
+      <li><code>Buyer = price cut</code>, <code>workers = net × worker share</code></li>
+      <li><code>Buyer's real saving = price cut − own rework</code></li>
+      <li>Every table ends in a casting check: the parts must sum to the labour cost removed.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>What each seat cannot see</h3>
+    <ul>
+      <li>Buyers cannot see the vendor's labour share, AI cost or review cost.</li>
+      <li>Workers cannot see AI cost or what the buyer was given.</li>
+      <li>Those figures are marked as assumptions. The questions ask for them.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Limits</h3>
+    <ul>
+      <li>One steady year. No transition cost, redundancy cost or volume growth.</li>
+      <li>Quality is held constant. Errors that review misses are not priced.</li>
+      <li>A net loss is assumed to fall on the provider alone.</li>
+      <li>The questions are prompts for a conversation. They are not legal advice.</li>
+    </ul>
+  </div>
+</div>
+<p class="foot">Model design: Arindam Roy Chowdhury. Code written with AI assistance (Claude). Defaults are synthetic and for illustration only. This is not financial advice.</p>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+// ---- Helpers ---------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const val = id => { const x = Number($(id).value); return Number.isFinite(x) ? Math.max(0, x) : 0; };
+const frac = id => val(id) / 100;
+const num = x => (Math.round(x) < 0 ? '−' : '') + Math.abs(Math.round(x)).toLocaleString('en-GB');
+const pct = (x, d = 1) => (x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(d) + '%';
+const signed = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(d) + '%';
+const one = x => x.toFixed(1);
+
+// Parts are {name, amt, c (colour token), note}. A bar shows only positive parts; the table shows all.
+function drawSplit(prefix, parts, whole) {
+  const bar = $(prefix + 'bar');
+  const shown = whole > 0 ? parts.filter(p => p.amt > 0.5) : [];   // nothing removed, nothing to draw
+  const base = shown.reduce((s, p) => s + p.amt, 0);
+  bar.innerHTML = '';
+  shown.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'seg'; el.tabIndex = 0;
+    el.style.flex = (p.amt / base) + ' 1 0';
+    el.style.background = 'var(--' + p.c + ')';
+    el.style.color = 'var(--on-' + p.c + ')';
+    const share = whole ? p.amt / whole : 0;
+    el.dataset.tip = p.name + ': ' + num(p.amt) + ' a year, ' + pct(share) + ' of the labour cost removed. ' + p.note;
+    el.setAttribute('aria-label', el.dataset.tip);
+    el.dataset.label = pct(share, 0);
+    bar.appendChild(el);
+  });
+  bar.setAttribute('aria-label', 'Split of the labour cost removed: ' +
+    (shown.map(p => p.name + ' ' + pct(whole ? p.amt / whole : 0, 0)).join(', ') || 'nothing to show'));
+  [...bar.children].forEach(el => { if (el.offsetWidth >= 46) el.textContent = el.dataset.label; });
+  const sw = p => '<span class="sw" style="background:var(--' + p.c + ')"></span>';
+  $(prefix + 'legend').innerHTML = parts.map(p => '<li>' + sw(p) + p.name + '</li>').join('');
+  $(prefix + 'body').innerHTML = parts.map(p => '<tr><td>' + sw(p) + p.name + '</td><td class="n">' + num(p.amt) +
+    '</td><td class="n">' + (whole ? pct(p.amt / whole) : '0.0%') + '</td></tr>').join('');
+  $(prefix + 'total').textContent = num(whole);
+  const sum = parts.reduce((s, p) => s + p.amt, 0);
+  $(prefix + 'cast').innerHTML = 'Casting check: parts sum to ' + num(sum) + ' against ' + num(whole) + ' removed ' +
+    (Math.abs(sum - whole) < 0.5 ? '<span class="ok">&#10003; agrees</span>' : '<span class="bad">&#10007; does not agree</span>');
+}
+const list = (id, items) => { $(id).innerHTML = items.map(t => '<li>' + t + '</li>').join(''); };
+
+// ---- Buyer view: built only from what a buyer can observe --------------------
+function buyerModel(i) {
+  const cut = i.old * i.cut;                       // price cut on the invoice
+  const rework = i.hours * 52 * i.rate;            // own staff time spent checking and fixing
+  const gross = i.old * i.labour * i.claim;        // estimated labour cost the vendor removed
+  return { cut, rework, gross, real: cut - rework,
+           net: Math.max(cut - rework, 0), eaten: Math.min(rework, cut), upstream: gross - cut };
+}
+function renderBuyer() {
+  const i = { old: val('b-old'), cut: frac('b-cut'), hours: val('b-hours'), rate: val('b-rate'),
+              claim: frac('b-claim'), labour: frac('b-labour') };
+  const m = buyerModel(i);
+  $('b-t-cut').textContent = num(m.cut);
+  $('b-t-cut-d').textContent = pct(i.cut) + ' of the old price';
+  $('b-t-rework').textContent = num(m.rework);
+  $('b-t-rework-d').textContent = num(i.hours) + ' hours a week, 52 weeks';
+  $('b-t-real').textContent = num(m.real);
+  $('b-t-real-d').textContent = i.old ? signed(m.real / i.old) + ' of the old price' : '';
+  $('b-t-gross').textContent = num(m.gross);
+  $('b-t-gross-d').textContent = pct(i.claim, 0) + ' of the work, ' + pct(i.labour, 0) + ' labour share';
+  $('b-status').classList.toggle('on', m.real < 0);
+  $('b-status-text').textContent = 'Once your own rework is counted, you pay ' + num(-m.real) +
+    ' a year more than before AI. The price cut does not cover the checking you now do.';
+  $('b-sub').textContent = m.gross
+    ? 'Of every 100 in labour cost the vendor removed, ' + Math.round(m.net / m.gross * 100) +
+      ' reached you and ' + Math.round(m.eaten / m.gross * 100) + ' was used up by your own rework. ' + (m.upstream < 0
+        ? 'Your price cut is larger than the estimate, so the vendor\'s claim or the labour share is too low.'
+        : Math.round(m.upstream / m.gross * 100) + ' stayed with the vendor and its suppliers.')
+    : 'No work is reported as automated, so there is nothing to split.';
+  drawSplit('b-', [
+    { name: 'Reached you after rework', amt: m.net, c: 's3', note: 'Your price cut less your own checking.' },
+    { name: 'Lost to your own rework', amt: m.eaten, c: 's2', note: 'Price cut used up by your staff checking and fixing output.' },
+    { name: 'Stayed with the vendor and its suppliers', amt: m.upstream, c: 'rest', note: 'AI running cost, the vendor\'s reviewers, its workers and its margin.' }
+  ], m.gross);
+  list('b-ask', [
+    'You say AI now does ' + pct(i.claim, 0) + ' of the work. If labour is ' + pct(i.labour, 0) +
+      ' of your price, that removes about ' + num(m.gross) + ' a year in labour cost. Our price fell by ' + num(m.cut) +
+      (m.upstream > 0 ? '. Where does the other ' + num(m.upstream) + ' go?'
+        : ', which is more than that. Is your figure for the work AI does complete?'),
+    'What does the AI cost you to run for our work each year, and what do your own reviewers cost?',
+    'What share of AI output does a person check before it reaches us? What error rate do you find, and on what sample?',
+    'Our staff spend ' + num(i.hours) + ' hours a week checking and fixing output, about ' + num(m.rework) +
+      ' a year. Will you fix this at source or credit it against the price?',
+    'Will you report these figures every quarter and let us test a random sample ourselves?'
+  ]);
+}
+
+// ---- Sample check: exact one-sided binomial bound ----------------------------
+function binomCdf(n, k, p) {                       // P(X <= k), log-space to avoid underflow
+  if (p <= 0) return 1;
+  if (p >= 1) return k >= n ? 1 : 0;
+  let lt = n * Math.log(1 - p), max = lt; const terms = [lt], step = Math.log(p / (1 - p));
+  for (let j = 1; j <= k; j++) { lt += Math.log((n - j + 1) / j) + step; terms.push(lt); if (lt > max) max = lt; }
+  return Math.min(1, Math.exp(max) * terms.reduce((s, t) => s + Math.exp(t - max), 0));
+}
+function upperBound(n, k, alpha) {                 // largest error rate still consistent with k errors in n
+  if (k >= n) return 1;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (binomCdf(n, k, mid) > alpha) lo = mid; else hi = mid; }
+  return hi;
+}
+function renderSample() {
+  const alpha = 0.05, r = frac('s-rate');
+  const need = Math.ceil(Math.log(alpha) / Math.log(1 - r));
+  $('s-need').innerHTML = 'Check <b>' + need + '</b> items picked at random. If none is wrong, you can be 95% confident the error rate is ' +
+    pct(r, 0) + ' or lower.';
+  const n = Math.min(5000, Math.floor(val('s-n'))), k = Math.floor(val('s-k'));
+  if (n < 1 || k > n) { $('s-result').textContent = 'Enter at least 1 item, and no more errors than items.'; return; }
+  const ub = upperBound(n, k, alpha);
+  const shownUb = Math.ceil(ub * 1000) / 10;       // round up so the bound is never understated
+  $('s-result').innerHTML = '<b>' + k + '</b> ' + (k === 1 ? 'error' : 'errors') + ' in <b>' + n +
+    '</b>: you can be 95% confident the error rate is no higher than <b>' + shownUb.toFixed(1) + '%</b>. ' +
+    (ub <= r ? 'That is within the ' + pct(r, 0) + ' you set.' : 'That is above the ' + pct(r, 0) + ' you set, so the sample does not support the claim.');
+}
+
+// ---- Worker view: built from what a workforce can observe ---------------------
+function workerModel(i) {
+  const gross = i.heads * i.cost * i.auto;         // labour cost removed
+  const review = gross * i.review, vendors = gross * i.ai;
+  const net = gross - review - vendors;
+  const shared = Math.max(net, 0) * i.share;
+  const gone = i.heads * i.auto, kept = gone * i.review;
+  return { gross, review, vendors, net, shared, rest: net - shared, gone, kept, netGone: gone - kept };
+}
+function renderWorkers() {
+  const i = { heads: val('w-heads'), cost: val('w-cost'), auto: frac('w-auto'), review: frac('w-review'),
+              share: frac('w-share'), ai: frac('w-ai') };
+  const m = workerModel(i);
+  const back = m.gross ? (m.review + m.shared) / m.gross : 0;
+  const remaining = i.heads - m.netGone;
+  const each = remaining > 0 ? m.shared / remaining : 0;
+  $('w-t-gone').textContent = one(m.gone);
+  $('w-t-kept').textContent = one(m.kept);
+  $('w-t-net').textContent = one(m.netGone);
+  $('w-t-net-d').textContent = "roles' worth, of " + num(i.heads) + ' before AI';
+  $('w-t-back').textContent = Math.round(back * 100);
+  $('w-status').classList.toggle('on', m.net <= 0 && m.gross > 0);
+  $('w-status-text').textContent = 'AI running cost and review come to ' + pct(i.ai + i.review, 0) +
+    ' of the labour cost removed. On these figures there is no saving to share.';
+  $('w-sub').textContent = m.gross
+    ? 'Of every 100 in labour cost removed, ' + Math.round(back * 100) + ' returns to labour: ' +
+      Math.round(m.review / m.gross * 100) + ' as review work and ' + Math.round(m.shared / m.gross * 100) + ' as shared gains.'
+    : 'No work is automated, so there is nothing to split.';
+  drawSplit('w-', [
+    { name: 'Review work for people', amt: m.review, c: 's2', note: 'Pay for checking and fixing AI output.' },
+    { name: 'AI vendors', amt: m.vendors, c: 's1', note: 'Models, compute and tooling.' },
+    { name: 'Shared with workers', amt: m.shared, c: 's4', note: 'Pay rises, retraining or redeployment.' },
+    { name: 'Employer and its customers', amt: m.rest, c: 'rest', note: 'Lower prices for customers and added profit.' }
+  ], m.gross);
+  list('w-ask', [
+    'AI now does ' + pct(i.auto, 0) + ' of this work. That is ' + one(m.gone) + " full-time roles' worth. Which roles change, and by when?",
+    'Checking AI output takes about ' + one(m.kept) + " roles' worth of work. Who does it, is it in their job description, and is it paid as skilled work?",
+    'The net saving is about ' + num(Math.max(m.net, 0)) + ' a year. ' + pct(i.share, 0) + ' is offered to workers, about ' +
+      num(each) + ' per remaining person. How was that share set?',
+    'When AI output is wrong, who is held responsible: the person who reviewed it or the owner of the system?',
+    'Will you share these figures with us every quarter?'
+  ]);
+}
+
+// ---- Provider view: the full split, with every coefficient exposed ------------
+function model(i) {
+  const cost = i.price * (1 - i.margin), labour = cost * i.labour;
+  const gross = labour * i.auto, vendors = gross * i.ai, review = gross * i.review;
+  const net = gross - vendors - review, pool = Math.max(net, 0);
+  const buyer = pool * i.pass, workers = pool * i.workers, provider = net - buyer - workers;
+  const price1 = i.price - buyer, profit1 = i.price * i.margin + provider;
+  return { gross, vendors, review, net, buyer, workers, provider, price1, margin1: price1 > 0 ? profit1 / price1 : 0 };
+}
+const PRESETS = { keep: { buyershare: 10, workers: 0 }, shared: { buyershare: 40, workers: 10 }, away: { buyershare: 85, workers: 5 } };
+function renderProvider() {
+  const i = { price: Math.max(1, val('price')), margin: frac('margin'), labour: frac('labour'), auto: frac('auto'),
+              ai: frac('ai'), review: frac('review'), pass: frac('buyershare'), workers: frac('workers') };
+  const m = model(i);
+  $('t-gross').textContent = num(m.gross);
+  $('t-gross-d').textContent = pct(m.gross / i.price) + ' of the contract value';
+  $('t-net').textContent = num(m.net);
+  $('t-net-d').textContent = m.gross ? pct(m.net / m.gross, 0) + ' of the labour cost removed' : 'Nothing automated';
+  $('t-price').textContent = num(m.price1);
+  $('t-price-d').textContent = signed((m.price1 - i.price) / i.price) + ' against ' + num(i.price);
+  $('t-margin').textContent = pct(m.margin1);
+  $('t-margin-d').textContent = 'From ' + pct(i.margin) + ' before AI';
+  $('status').classList.toggle('on', m.net <= 0 && m.gross > 0);
+  $('status-text').textContent = 'AI running cost and review come to ' + pct(i.ai + i.review, 0) +
+    ' of the labour cost removed. There is nothing to share, and the provider absorbs ' + num(-m.net) + ' a year.';
+  $('split-sub').textContent = m.gross
+    ? 'Of every 100 in labour cost removed, ' + Math.round((m.review + m.workers) / m.gross * 100) +
+      ' returns to labour as review work or shared gains.'
+    : 'Nothing is automated, so there is nothing to split.';
+  drawSplit('p-', [
+    { name: 'AI vendors', amt: m.vendors, c: 's1', note: 'Models, compute and tooling.' },
+    { name: 'Human review', amt: m.review, c: 's2', note: 'People who check and correct AI output.' },
+    { name: 'Buyer', amt: m.buyer, c: 's3', note: 'Lower contract price.' },
+    { name: 'Workers', amt: m.workers, c: 's4', note: 'Pay, retraining or redeployment.' },
+    { name: 'Provider', amt: m.provider, c: 's5', note: 'Added operating profit.' }
+  ], m.gross);
+  $('sens-sub').textContent = 'Everything else held as set. Worker share stays at ' + pct(i.workers, 0) + ' where the total allows it.';
+  $('sens-body').innerHTML = [0, 0.2, 0.4, 0.6, 0.8, 1].map(p => {
+    const s = model({ ...i, pass: p, workers: Math.min(i.workers, 1 - p) });
+    return '<tr><td>' + pct(p, 0) + '</td><td class="n">' + signed((s.price1 - i.price) / i.price) +
+      '</td><td class="n">' + num(s.provider) + '</td><td class="n">' + pct(s.margin1) + '</td></tr>';
+  }).join('');
+}
+
+// ---- Wiring ------------------------------------------------------------------
+function render() {
+  document.querySelectorAll('input[type=range]').forEach(e => { $(e.id + '-o').textContent = e.value + '%'; });
+  renderBuyer(); renderSample(); renderWorkers(); renderProvider();
+}
+function balance(changed) {                        // buyer and worker shares cannot exceed 100% together
+  const a = $('buyershare'), b = $('workers');
+  if (Number(a.value) + Number(b.value) > 100) {
+    (changed === 'buyershare' ? b : a).value = 100 - Number((changed === 'buyershare' ? a : b).value);
+  }
+}
+document.addEventListener('input', e => {
+  if (e.target.id === 'buyershare' || e.target.id === 'workers') balance(e.target.id);
+  render();
+});
+document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+  const p = PRESETS[btn.dataset.preset];
+  $('workers').value = 0;
+  ['buyershare', 'workers'].forEach(id => { $(id).value = p[id]; $(id).dispatchEvent(new Event('input', { bubbles: true })); });
+}));
+document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
+  const text = [...$(btn.dataset.copy).children].map((li, n) => (n + 1) + '. ' + li.textContent).join('\n');
+  const done = msg => { const old = 'Copy questions'; btn.textContent = msg; setTimeout(() => { btn.textContent = old; }, 1800); };
+  try { navigator.clipboard.writeText(text).then(() => done('Copied'), () => done('Select the text to copy')); }
+  catch (err) { done('Select the text to copy'); }
+}));
+
+// Views are routed on the hash so a link can open one seat directly.
+const VIEWS = ['buyer', 'workers', 'provider'];
+function route() {
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'buyer';
+  VIEWS.forEach(x => {
+    $('view-' + x).hidden = x !== v;
+    if (x === v) $('tab-' + x).setAttribute('aria-current', 'page'); else $('tab-' + x).removeAttribute('aria-current');
+  });
+  render();
+}
+addEventListener('hashchange', route);
+document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', () => setTimeout(route, 0)));
+
+// Tooltip for each part of a bar: hover and keyboard focus.
+const tip = $('tip');
+function showTip(el, x, y) {
+  tip.textContent = el.dataset.tip; tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(x - w / 2, innerWidth - w - 8)) + 'px';
+  tip.style.top = Math.max(8, y - h - 10) + 'px';
+}
+document.querySelectorAll('.bar').forEach(bar => {
+  bar.addEventListener('pointermove', e => { const s = e.target.closest('.seg'); if (s) showTip(s, e.clientX, e.clientY); });
+  bar.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  bar.addEventListener('focusin', e => { const r = e.target.getBoundingClientRect(); showTip(e.target, r.left + r.width / 2, r.top); });
+  bar.addEventListener('focusout', () => { tip.style.display = 'none'; });
+});
+addEventListener('resize', render);
+route();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
