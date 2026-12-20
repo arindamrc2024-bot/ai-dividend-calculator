@@ -1,30 +1,31 @@
-# Who captures the AI dividend
+# Check your AI vendor's claims
 
-Open calculator showing where the labour cost removed by AI goes, seen from three seats: the buyer of a service, the people doing the work, and the provider.
-
-The buyer's view is written for small organisations that buy AI-enabled services and cannot see what the vendor saves. It works from their invoice, the vendor's own claim and a count of the hours their staff spend fixing the output.
+An open kit for small organisations that buy AI-enabled services. It helps them check whether a service delivers what was claimed, without needing any data from the vendor: test a random sample of the output, work out the real saving after their own staff's rework, and put specific questions to the vendor.
 
 **Live demo:** https://arindamrc2024-bot.github.io/ai-dividend-calculator/
 
 ## Status
 
-Concept-stage demo. Every default value is synthetic and describes no real organisation. It has not been tested with users.
+Concept-stage demo. Every default value is synthetic and describes no real organisation. It has not yet been tested with users. See [CHANGELOG.md](CHANGELOG.md) for what has changed.
 
-## What it does
+## How to use it
 
-- **I buy the service:** takes what a buyer can see (old price, price cut, hours of own rework, the vendor's claim) and shows the real saving and how much of the removed labour cost reached the buyer.
-- **I do the work:** shows the work taken over, the review work created, and what returns to labour.
-- **Provider's view:** the full split between AI vendors, human review, the buyer, workers and the provider.
-- **Test a sample yourself:** how many randomly chosen items to check, and what an error count supports (one-sided exact binomial bound, 95% confidence).
+1. **Test a sample.** Follow [kit/protocol.md](kit/protocol.md) and record the results in [kit/sampling-sheet.csv](kit/sampling-sheet.csv). The page tells you how many items to check and what your count of errors supports.
+2. **Work out your real saving.** Enter your invoice, the vendor's claim and the hours your own staff spend fixing the output.
+3. **Ask your vendor.** Copy the questions from the page, or use [kit/vendor-questions.md](kit/vendor-questions.md).
 
-Every table ends in a casting check: the parts must sum to the labour cost removed.
+## What is in this repository
 
-## Running it
+| Path | Contents |
+|---|---|
+| `index.html` | The whole calculator in one file. Open it in a browser. It loads nothing from other sites. |
+| `kit/` | Test protocol, sampling sheet, method, vendor questions and case-note template |
+| `field-notes/` | Anonymised notes from real tests, and the rules for publishing them |
 
-The whole tool is one file, `index.html`. Open it in a browser. It loads nothing from other sites.
+The calculator shows the same saving from three seats: the buyer (the default), the people doing the work, and behind the vendor's price. Every table ends in a casting check: the parts must sum to the labour cost removed. Method, worked examples and limits are in [kit/method.md](kit/method.md).
 
 ## Credits and licence
 
-Model design: Arindam Roy Chowdhury. Code written with AI assistance (Claude).
+Model and method design: Arindam Roy Chowdhury. Code, page text and kit documents drafted with AI assistance (Claude).
 
-Released under the MIT licence. See `LICENSE`.
+Released under the MIT licence. See [LICENSE](LICENSE).

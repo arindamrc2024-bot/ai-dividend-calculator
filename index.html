@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Who captures the AI dividend</title>
-<meta name="claude:search" content="An open calculator showing where the labour cost removed by AI goes, seen from three seats: a small organisation buying an AI-enabled service, the people doing the work, and the provider. Each view takes the figures that seat can observe and returns a split, a reconciliation table and questions to ask. The buyer view includes a sample-size check for testing AI output. All default values are synthetic. Also known as an AI savings split or AI value capture model.">
+<title>Check your AI vendor's claims: an open kit for small organisations</title>
+<meta name="description" content="An open kit for small organisations that buy AI-enabled services. Test a random sample of the output, work out your real saving after your own rework, and get the questions to put to your vendor. No vendor data needed to start.">
+<link rel="canonical" href="https://arindamrc2024-bot.github.io/ai-dividend-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Check your AI vendor's claims">
+<meta property="og:description" content="An open kit for small organisations: test a sample of the output, work out your real saving, and know what to ask your vendor.">
+<meta property="og:url" content="https://arindamrc2024-bot.github.io/ai-dividend-calculator/">
+<meta property="og:image" content="https://arindamrc2024-bot.github.io/ai-dividend-calculator/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* Plan: an audit working paper. Pick a seat, enter what that seat can see, read the split and its casting check. */
 :root{
@@ -42,19 +51,53 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .tabs a:hover{color:var(--accent)}
 .tabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
 .tabs .second{margin-left:auto}
+.steps{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps a{display:inline-flex;gap:8px;align-items:baseline;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px}
+.steps a::before{content:counter(s);font:600 12px var(--mono);color:var(--accent)}
+.steps a:hover{border-color:var(--accent)}
+.step-head{margin:8px 0 -10px}
+.step-head h2{font-size:19px;font-weight:600}
+.step-head h2 span{font:600 14px var(--mono);color:var(--accent);margin-right:10px}
+.step-head p{margin:4px 0 0;color:var(--ink-2);max-width:72ch}
 @media (max-width:620px){.tabs .second{margin-left:0}}
 </style>
 <div class="wrap">
 <header class="head">
-  <h1>Who captures the AI dividend</h1>
-  <p>When AI takes over part of a service, the labour cost it removes does not vanish. It is paid out again: to AI vendors, to the people who check the output, to the buyer, to workers and to the provider. Pick your seat, enter what you can see from it, and find out what to ask for.</p>
-  <p>The buyer's view is written for small organisations that buy AI-enabled services and cannot see what the vendor saves. It works from your invoice, the vendor's own claim and a count of the hours your staff spend fixing the output.</p>
-  <span class="tag">Illustrative model. Every default value is synthetic and describes no real organisation.</span>
+  <h1>Check your AI vendor's claims</h1>
+  <p>An open kit for small organisations that buy AI-enabled services. You need nothing from the vendor to start: a random sample of the work it delivered, your invoice, and the hours your own staff spend fixing the output.</p>
+  <ol class="steps">
+    <li><a href="#sample"><span><b>Test a sample</b> of the output</span></a></li>
+    <li><a href="#step2"><span><b>Work out your real saving</b></span></a></li>
+    <li><a href="#buyer-ask"><span><b>Ask your vendor</b> what the figures raise</span></a></li>
+  </ol>
+  <span class="tag">Concept-stage demo, not yet tested with users. Every default value is synthetic and describes no real organisation.</span>
 </header>
+<div class="step-head"><h2 id="sample"><span>1</span>Test a sample yourself</h2>
+  <p>You do not need the vendor's figures to check quality. Pick items at random from one period, judge each one right or wrong against a standard agreed beforehand, and count the errors.</p></div>
+<div class="panel">
+  <p class="sub" style="margin-top:0"><a href="https://github.com/arindamrc2024-bot/ai-dividend-calculator/blob/main/kit/protocol.md">How to run the test</a> &middot; <a href="https://github.com/arindamrc2024-bot/ai-dividend-calculator/blob/main/kit/sampling-sheet.csv">Sampling sheet</a> &middot; <a href="https://github.com/arindamrc2024-bot/ai-dividend-calculator/blob/main/kit/method.md">Method and worked examples</a></p>
+    <div class="sample">
+      <div class="field">
+        <span class="row"><label for="s-rate">Highest error rate you can accept</label><output id="s-rate-o"></output></span>
+        <input type="range" id="s-rate" min="1" max="20" step="1" value="5">
+        <p class="answer" id="s-need"></p>
+      </div>
+      <div class="field">
+        <span class="row"><label for="s-n">Items you checked</label><input type="number" id="s-n" min="1" max="5000" step="1" value="59"></span>
+        <span class="row"><label for="s-k">Errors you found</label><input type="number" id="s-k" min="0" max="5000" step="1" value="0"></span>
+        <p class="answer" id="s-result"></p>
+      </div>
+    </div>
+    <p class="sub" style="margin:12px 0 0">Method: one-sided exact binomial bound at 95% confidence. It assumes a random sample from a large batch of outputs in one period.</p>
+</div>
+
+<div class="step-head"><h2 id="step2"><span>2</span>Work out your real saving, then ask your vendor</h2>
+  <p>Start in the buyer's seat. The other two tabs show the same saving from the side of the people doing the work and from behind the vendor's price.</p></div>
 <nav class="tabs" aria-label="Choose your seat">
   <a href="#buyer" id="tab-buyer" aria-current="page">I buy the service</a>
   <a href="#workers" id="tab-workers">I do the work</a>
-  <a href="#provider" id="tab-provider" class="second">Provider's view</a>
+  <a href="#provider" id="tab-provider" class="second">Behind the vendor's price</a>
 </nav>
 
 <style>
@@ -113,7 +156,7 @@ tfoot td{font-weight:500;border-bottom:0}
 .sample .answer{margin:6px 0 0;font-size:14px}
 .sample .answer b{font-family:var(--mono);font-weight:500}
 .foot{color:var(--ink-2);font-size:12.5px;max-width:80ch;margin:0}
-.foot a{color:var(--accent)}
+.foot a,.sub a{color:var(--accent)}
 </style>
 
 <!-- ======================= BUYER VIEW ======================= -->
@@ -179,28 +222,11 @@ tfoot td{font-weight:500;border-bottom:0}
     <p class="cast" id="b-cast"></p>
   </div>
 
-  <div class="panel ask">
+  <div class="panel ask" id="buyer-ask">
     <div class="ask-head"><h2>Questions to put to your vendor</h2><button type="button" class="btn" data-copy="b-ask">Copy questions</button></div>
     <ol id="b-ask"></ol>
   </div>
 
-  <div class="panel">
-    <h2>Test a sample yourself</h2>
-    <p class="sub">You do not need the vendor's figures to check quality. Pick items at random, judge each one right or wrong against a standard agreed beforehand, and count the errors.</p>
-    <div class="sample">
-      <div class="field">
-        <span class="row"><label for="s-rate">Highest error rate you can accept</label><output id="s-rate-o"></output></span>
-        <input type="range" id="s-rate" min="1" max="20" step="1" value="5">
-        <p class="answer" id="s-need"></p>
-      </div>
-      <div class="field">
-        <span class="row"><label for="s-n">Items you checked</label><input type="number" id="s-n" min="1" max="5000" step="1" value="59"></span>
-        <span class="row"><label for="s-k">Errors you found</label><input type="number" id="s-k" min="0" max="5000" step="1" value="0"></span>
-        <p class="answer" id="s-result"></p>
-      </div>
-    </div>
-    <p class="sub" style="margin:12px 0 0">Method: one-sided exact binomial bound at 95% confidence. It assumes a random sample from a large batch of outputs in one period.</p>
-  </div>
 </section>
 </div>
 
@@ -280,8 +306,9 @@ tfoot td{font-weight:500;border-bottom:0}
 
 <!-- ======================= PROVIDER VIEW ======================= -->
 <div class="grid" id="view-provider" hidden>
-<section class="panel inputs" aria-label="Provider inputs">
-  <h2>Inputs</h2>
+<section class="panel inputs" aria-label="The vendor's side">
+  <h2>The vendor's side</h2>
+  <p class="sub" style="margin:0">A buyer cannot see any of these figures. Treat each one as an assumption to test, and ask the vendor for the real value.</p>
   <div class="field">
     <span class="row"><label>Sharing scenarios (synthetic)</label></span>
     <div class="presets">
@@ -358,7 +385,7 @@ tfoot td{font-weight:500;border-bottom:0}
   </div>
 
   <div class="panel">
-    <h2>If the buyer negotiates harder</h2>
+    <h2>How much room the vendor has to cut your price</h2>
     <p class="sub" id="sens-sub"></p>
     <div class="tw"><table>
       <thead><tr><th scope="col">Passed to buyer</th><th scope="col">Buyer's price change</th><th scope="col">Provider keeps per year</th><th scope="col">Provider margin</th></tr></thead>
@@ -371,12 +398,13 @@ tfoot td{font-weight:500;border-bottom:0}
 <!-- ======================= METHOD ======================= -->
 <div class="panel notes">
   <div>
-    <h3>One model, three seats</h3>
+    <h3>The formulas</h3>
     <ul>
       <li><code>Removed = labour cost × share AI does</code></li>
       <li><code>Net saving = removed − AI cost − review</code></li>
       <li><code>Buyer = price cut</code>, <code>workers = net × worker share</code></li>
       <li><code>Buyer's real saving = price cut − own rework</code></li>
+      <li><code>Items to check = ln 0.05 ÷ ln(1 − acceptable error rate)</code>, rounded up</li>
       <li>Every table ends in a casting check: the parts must sum to the labour cost removed.</li>
     </ul>
   </div>
@@ -398,7 +426,7 @@ tfoot td{font-weight:500;border-bottom:0}
     </ul>
   </div>
 </div>
-<p class="foot">Model design: Arindam Roy Chowdhury. Code written with AI assistance (Claude). Defaults are synthetic and for illustration only. This is not financial advice. Open source under the MIT licence: <a href="https://github.com/arindamrc2024-bot/ai-dividend-calculator">source code on GitHub</a>.</p>
+<p class="foot">Model and method design: Arindam Roy Chowdhury. Code, page text and kit documents drafted with AI assistance (Claude). Defaults are synthetic and for illustration only. This is not financial or legal advice. Open source under the MIT licence: <a href="https://github.com/arindamrc2024-bot/ai-dividend-calculator">source code and kit on GitHub</a>.</p>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
 
@@ -664,6 +692,5 @@ document.querySelectorAll('.bar').forEach(bar => {
 addEventListener('resize', render);
 route();
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
