@@ -1,8 +1,8 @@
 # Field notes
 
-Anonymised notes from organisations that have tested AI output with this kit, written with the [case-note template](../kit/case-note-template.md).
+This folder will hold anonymised notes from organisations that test AI output with this kit, written with the [case-note template](../kit/case-note-template.md).
 
-No field notes yet.
+No field notes yet. The kit has not yet been tested with users.
 
 ## Rules for publishing a note
 

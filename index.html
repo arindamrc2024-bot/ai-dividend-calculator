@@ -61,6 +61,8 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .step-head h2 span{font:600 14px var(--mono);color:var(--accent);margin-right:10px}
 .step-head p{margin:4px 0 0;color:var(--ink-2);max-width:72ch}
 @media (max-width:620px){.tabs .second{margin-left:0}}
+.nojs{margin:0;padding:12px 14px;border:1px solid var(--crit);border-left-width:4px;border-radius:4px;background:var(--surface);font-size:14px;max-width:80ch}
+.nojs a{color:var(--accent)}
 </style>
 <div class="wrap">
 <header class="head">
@@ -73,6 +75,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
   </ol>
   <span class="tag">Concept-stage demo, not yet tested with users. Every default value is synthetic and describes no real organisation.</span>
 </header>
+<noscript><p class="nojs">This calculator needs JavaScript, which is turned off or blocked in your browser. You can still run the sample test by hand: follow <a href="https://github.com/arindamrc2024-bot/ai-dividend-calculator/blob/main/kit/protocol.md">the test protocol</a> and read the sample sizes and error bounds from the tables in <a href="https://github.com/arindamrc2024-bot/ai-dividend-calculator/blob/main/kit/method.md">the method notes</a>.</p></noscript>
 <div class="step-head"><h2 id="sample"><span>1</span>Test a sample yourself</h2>
   <p>You do not need the vendor's figures to check quality. Pick items at random from one period, judge each one right or wrong against a standard agreed beforehand, and count the errors.</p></div>
 <div class="panel">
@@ -177,7 +180,11 @@ tfoot td{font-weight:500;border-bottom:0}
   <div class="group">
     <h3>Your own staff</h3>
     <div class="field">
-      <span class="row"><label for="b-hours">Hours a week spent checking or fixing the output</label><input type="number" id="b-hours" min="0" step="1" value="4"></span>
+      <span class="row"><label for="b-hours-before">Hours a week spent checking this work before AI</label><input type="number" id="b-hours-before" min="0" step="1" value="0"></span>
+      <small>Leave at 0 if nobody checked it before. Only the extra checking counts against your saving.</small>
+    </div>
+    <div class="field">
+      <span class="row"><label for="b-hours">Hours a week spent checking or fixing the output now</label><input type="number" id="b-hours" min="0" step="1" value="4"></span>
     </div>
     <div class="field">
       <span class="row"><label for="b-rate">Cost of one hour of their time</label><input type="number" id="b-rate" min="0" step="1" value="30"></span>
@@ -195,7 +202,7 @@ tfoot td{font-weight:500;border-bottom:0}
     <div class="field">
       <span class="row"><label for="b-labour">Labour as a share of the vendor's price</label><output id="b-labour-o"></output></span>
       <input type="range" id="b-labour" min="20" max="90" step="1" value="60">
-      <small>You cannot see this. Ask for it. Until then, test a low and a high value.</small>
+      <small>A share of the price you pay, not of the vendor's cost. You cannot see this. Ask for it. Until then, test a low and a high value.</small>
     </div>
   </div>
 </section>
@@ -203,7 +210,7 @@ tfoot td{font-weight:500;border-bottom:0}
 <section class="results">
   <div class="tiles">
     <div class="tile"><span class="l">Price cut on your invoice</span><span class="v" id="b-t-cut"></span><span class="d" id="b-t-cut-d"></span></div>
-    <div class="tile"><span class="l">Rework your own staff absorb</span><span class="v" id="b-t-rework"></span><span class="d" id="b-t-rework-d"></span></div>
+    <div class="tile"><span class="l">Extra rework your own staff absorb</span><span class="v" id="b-t-rework"></span><span class="d" id="b-t-rework-d"></span></div>
     <div class="tile"><span class="l">Your real saving</span><span class="v" id="b-t-real"></span><span class="d" id="b-t-real-d"></span></div>
     <div class="tile"><span class="l">Labour cost the vendor removed (estimate)</span><span class="v" id="b-t-gross"></span><span class="d" id="b-t-gross-d"></span></div>
   </div>
@@ -327,8 +334,9 @@ tfoot td{font-weight:500;border-bottom:0}
       <input type="range" id="margin" min="0" max="40" step="1" value="12">
     </div>
     <div class="field">
-      <span class="row"><label for="labour">Labour share of cost</label><output id="labour-o"></output></span>
+      <span class="row"><label for="labour">Labour share of the vendor's cost</label><output id="labour-o"></output></span>
       <input type="range" id="labour" min="20" max="95" step="1" value="70">
+      <small id="labour-eq"></small>
     </div>
   </div>
   <div class="group">
@@ -403,9 +411,10 @@ tfoot td{font-weight:500;border-bottom:0}
       <li><code>Removed = labour cost × share AI does</code></li>
       <li><code>Net saving = removed − AI cost − review</code></li>
       <li><code>Buyer = price cut</code>, <code>workers = net × worker share</code></li>
-      <li><code>Buyer's real saving = price cut − own rework</code></li>
-      <li><code>Items to check = ln 0.05 ÷ ln(1 − acceptable error rate)</code>, rounded up</li>
-      <li>Every table ends in a casting check: the parts must sum to the labour cost removed.</li>
+      <li><code>Buyer's real saving = price cut − extra rework</code>, where <code>extra rework = (hours now − hours before AI) × 52 × hourly cost</code></li>
+      <li>Labour share: the buyer tab uses a share of the vendor's price, the vendor tab a share of its cost. <code>Share of price = share of cost × (1 − margin)</code></li>
+      <li><code>Items to check = ln 0.05 ÷ ln(1 − acceptable error rate)</code>, rounded up, when no errors are allowed</li>
+      <li>Under each table, a check line. In the vendor and worker tabs the last row is worked out from costs before and after AI, so the check compares two routes. In the buyer tab the last row is the balancing figure, so the check only confirms that the table adds up.</li>
     </ul>
   </div>
   <div>
@@ -430,18 +439,124 @@ tfoot td{font-weight:500;border-bottom:0}
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
 
+<!-- Text the script writes into the page. To translate the page, copy this file, translate the visible text in the HTML
+     above and the values below (keep the keys and the {slots}), and set "locale" for number formatting. -->
+<script type="application/json" id="strings">
+{
+  "locale": "en-GB",
+
+  "split.tip": "{name}: {amount} a year, {share} of the labour cost removed. {note}",
+  "split.aria": "Split of the labour cost removed: {parts}",
+  "split.ariaItem": "{name} {share}",
+  "split.ariaEmpty": "nothing to show",
+  "check.agrees": "agrees",
+  "check.disagrees": "does not agree",
+  "check.routes": "Cross-check: the last row is worked out from costs before and after AI, not as a remainder. The rows sum to {sum} against {whole} removed {verdict}",
+  "check.balance": "Presentation check: the rows add up to {whole}. The last row is the balancing figure, what is left after the rows above, so this confirms the table adds up. It does not test the estimate.",
+  "check.balanceFails": "Presentation check: the rows sum to {sum} against {whole} removed {verdict}",
+
+  "buyer.ofOldPrice": "{share} of the old price",
+  "buyer.reworkMore": "{hours} extra hours a week, 52 weeks",
+  "buyer.reworkLess": "{hours} fewer hours a week than before AI",
+  "buyer.grossDetail": "{claim} of the work, labour {labour} of the price",
+  "buyer.status": "Once your extra rework is counted, you pay {amount} a year more than before AI. The price cut does not cover the extra checking you now do.",
+  "buyer.split": "Of every 100 in labour cost the vendor removed, {reached} reached you and {eaten} was used up by your extra rework.",
+  "buyer.splitUpstream": "{upstream} stayed with the vendor and its suppliers.",
+  "buyer.splitOver": "Your price cut is larger than the estimate, so the vendor's claim or the labour share is too low.",
+  "buyer.splitNone": "No work is reported as automated, so there is nothing to split.",
+  "buyer.checkingFell": "Your own checking also fell by {amount} a year. That adds to your saving but is not part of this split.",
+  "buyer.part.reached": "Reached you after rework",
+  "buyer.part.reached.note": "Your price cut less your extra checking.",
+  "buyer.part.eaten": "Lost to your extra rework",
+  "buyer.part.eaten.note": "Price cut used up by your staff's extra checking and fixing.",
+  "buyer.part.upstream": "Stayed with the vendor and its suppliers",
+  "buyer.part.upstream.note": "Balancing figure: AI running cost, the vendor's reviewers, its workers and its margin.",
+  "buyer.q1": "You say AI now does {claim} of the work. If labour is {labour} of your price, that removes about {gross} a year in labour cost. Our price fell by {cut}. Where does the other {upstream} go?",
+  "buyer.q1Over": "You say AI now does {claim} of the work. If labour is {labour} of your price, that removes about {gross} a year in labour cost. Our price fell by {cut}, which is more than that. Is your figure for the work AI does complete?",
+  "buyer.q2": "What does the AI cost you to run for our work each year, and what do your own reviewers cost?",
+  "buyer.q3": "What share of AI output does a person check before it reaches us? What error rate do you find, and on what sample?",
+  "buyer.q4": "Our staff now spend {hours} hours a week checking and fixing output, about {cost} a year. Will you fix this at source or credit it against the price?",
+  "buyer.q4Baseline": "Our staff now spend {hours} hours a week checking and fixing output, {extra} more than before AI, about {cost} a year. Will you fix this at source or credit it against the price?",
+  "buyer.q4NoMore": "Our staff spend {hours} hours a week checking output, no more than before AI. Will you keep quality at this level, and tell us before you change the model or the process?",
+  "buyer.q5": "Will you report these figures every quarter and let us test a random sample ourselves?",
+
+  "sample.need": "Check <b>{n0}</b> items picked at random. If none is wrong, you can be 95% confident the error rate is {rate} or lower. If you expect a few errors, check more: <b>{n1}</b> items allow 1 error, <b>{n2}</b> allow 2 and <b>{n3}</b> allow 3.",
+  "sample.invalid": "Enter at least 1 item, and no more errors than items.",
+  "sample.result": "<b>{k}</b> {errors} in <b>{n}</b>: you can be 95% confident the error rate is no higher than <b>{bound}</b>.",
+  "sample.error": "error",
+  "sample.errors": "errors",
+  "sample.within": "That is within the {rate} you set.",
+  "sample.above": "That is above the {rate} you set, so the sample does not support the claim.",
+
+  "workers.netDetail": "roles' worth, of {heads} before AI",
+  "workers.status": "AI running cost and review come to {share} of the labour cost removed. On these figures there is no saving to share.",
+  "workers.split": "Of every 100 in labour cost removed, {back} returns to labour: {review} as review work and {shared} as shared gains.",
+  "workers.splitNone": "No work is automated, so there is nothing to split.",
+  "workers.part.review": "Review work for people",
+  "workers.part.review.note": "Pay for checking and fixing AI output.",
+  "workers.part.vendors": "AI vendors",
+  "workers.part.vendors.note": "Models, compute and tooling.",
+  "workers.part.shared": "Shared with workers",
+  "workers.part.shared.note": "Pay rises, retraining or redeployment.",
+  "workers.part.rest": "Employer and its customers",
+  "workers.part.rest.note": "Lower prices for customers and added profit, from the employer's costs before and after AI.",
+  "workers.q1": "AI now does {share} of this work. That is {roles} full-time roles' worth. Which roles change, and by when?",
+  "workers.q2": "Checking AI output takes about {roles} roles' worth of work. Who does it, is it in their job description, and is it paid as skilled work?",
+  "workers.q3": "The net saving is about {net} a year. {share} is offered to workers, about {each} per remaining person. How was that share set?",
+  "workers.q4": "When AI output is wrong, who is held responsible: the person who reviewed it or the owner of the system?",
+  "workers.q5": "Will you share these figures with us every quarter?",
+
+  "vendor.grossDetail": "{share} of the contract value",
+  "vendor.netDetail": "{share} of the labour cost removed",
+  "vendor.netNone": "Nothing automated",
+  "vendor.priceDetail": "{change} against {price}",
+  "vendor.marginDetail": "From {margin} before AI",
+  "vendor.status": "AI running cost and review come to {share} of the labour cost removed. There is nothing to share, and the provider absorbs {amount} a year.",
+  "vendor.split": "Of every 100 in labour cost removed, {back} returns to labour as review work or shared gains.",
+  "vendor.splitNone": "Nothing is automated, so there is nothing to split.",
+  "vendor.part.vendors": "AI vendors",
+  "vendor.part.vendors.note": "Models, compute and tooling.",
+  "vendor.part.review": "Human review",
+  "vendor.part.review.note": "People who check and correct AI output.",
+  "vendor.part.buyer": "Buyer",
+  "vendor.part.buyer.note": "Lower contract price.",
+  "vendor.part.workers": "Workers",
+  "vendor.part.workers.note": "Pay, retraining or redeployment.",
+  "vendor.part.provider": "Provider",
+  "vendor.part.provider.note": "Added operating profit, from its profit before and after AI.",
+  "vendor.labourAsPrice": "A share of cost, not of price. At this margin it is {share} of the price, the figure the buyer tab asks for.",
+  "vendor.sensitivity": "Everything else held as set. Worker share stays at {share} where the total allows it.",
+
+  "copy.label": "Copy questions",
+  "copy.done": "Copied",
+  "copy.failed": "Select the text to copy"
+}
+</script>
 <script>
+// ---- Text --------------------------------------------------------------------
+// Every sentence the script writes into the page lives in the "strings" block above, so a translator
+// never has to edit code. t('key', {name: value}) fills the {name} slots in a string.
+const STRINGS = JSON.parse(document.getElementById('strings').textContent);
+function t(key, vars = {}) {
+  const s = STRINGS[key];
+  if (s === undefined) throw new Error('Missing text for "' + key + '" in the strings block');
+  return s.replace(/\{(\w+)\}/g, (slot, name) => (name in vars ? String(vars[name]) : slot));
+}
+
 // ---- Helpers ---------------------------------------------------------------
 const $ = id => document.getElementById(id);
 const val = id => { const x = Number($(id).value); return Number.isFinite(x) ? Math.max(0, x) : 0; };
 const frac = id => val(id) / 100;
-const num = x => (Math.round(x) < 0 ? '−' : '') + Math.abs(Math.round(x)).toLocaleString('en-GB');
+const num = x => (Math.round(x) < 0 ? '−' : '') + Math.abs(Math.round(x)).toLocaleString(STRINGS.locale);
 const pct = (x, d = 1) => (x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(d) + '%';
 const signed = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(d) + '%';
 const one = x => x.toFixed(1);
+const part = (key, amt, c) => ({ name: t(key), amt, c, note: t(key + '.note') });
 
 // Parts are {name, amt, c (colour token), note}. A bar shows only positive parts; the table shows all.
-function drawSplit(prefix, parts, whole) {
+// check = 'routes': the last part was worked out on its own (from costs before and after AI), so the sum is a real cross-check.
+// check = 'balance': the last part is the balancing figure, so the sum only confirms the table adds up.
+function drawSplit(prefix, parts, whole, check) {
   const bar = $(prefix + 'bar');
   const shown = whole > 0 ? parts.filter(p => p.amt > 0.5) : [];   // nothing removed, nothing to draw
   const base = shown.reduce((s, p) => s + p.amt, 0);
@@ -453,69 +568,73 @@ function drawSplit(prefix, parts, whole) {
     el.style.background = 'var(--' + p.c + ')';
     el.style.color = 'var(--on-' + p.c + ')';
     const share = whole ? p.amt / whole : 0;
-    el.dataset.tip = p.name + ': ' + num(p.amt) + ' a year, ' + pct(share) + ' of the labour cost removed. ' + p.note;
+    el.dataset.tip = t('split.tip', { name: p.name, amount: num(p.amt), share: pct(share), note: p.note });
     el.setAttribute('aria-label', el.dataset.tip);
     el.dataset.label = pct(share, 0);
     bar.appendChild(el);
   });
-  bar.setAttribute('aria-label', 'Split of the labour cost removed: ' +
-    (shown.map(p => p.name + ' ' + pct(whole ? p.amt / whole : 0, 0)).join(', ') || 'nothing to show'));
+  bar.setAttribute('aria-label', t('split.aria', { parts:
+    shown.map(p => t('split.ariaItem', { name: p.name, share: pct(whole ? p.amt / whole : 0, 0) })).join(', ') || t('split.ariaEmpty') }));
   [...bar.children].forEach(el => { if (el.offsetWidth >= 46) el.textContent = el.dataset.label; });
   const sw = p => '<span class="sw" style="background:var(--' + p.c + ')"></span>';
   $(prefix + 'legend').innerHTML = parts.map(p => '<li>' + sw(p) + p.name + '</li>').join('');
   $(prefix + 'body').innerHTML = parts.map(p => '<tr><td>' + sw(p) + p.name + '</td><td class="n">' + num(p.amt) +
     '</td><td class="n">' + (whole ? pct(p.amt / whole) : '0.0%') + '</td></tr>').join('');
   $(prefix + 'total').textContent = num(whole);
-  const sum = parts.reduce((s, p) => s + p.amt, 0);
-  $(prefix + 'cast').innerHTML = 'Casting check: parts sum to ' + num(sum) + ' against ' + num(whole) + ' removed ' +
-    (Math.abs(sum - whole) < 0.5 ? '<span class="ok">&#10003; agrees</span>' : '<span class="bad">&#10007; does not agree</span>');
+  const sum = parts.reduce((s, p) => s + p.amt, 0), agrees = Math.abs(sum - whole) < 0.5;
+  const verdict = agrees ? '<span class="ok">&#10003; ' + t('check.agrees') + '</span>'
+                         : '<span class="bad">&#10007; ' + t('check.disagrees') + '</span>';
+  const figures = { sum: num(sum), whole: num(whole), verdict };
+  $(prefix + 'cast').innerHTML = check === 'routes' ? t('check.routes', figures)
+    : agrees ? t('check.balance', figures) : t('check.balanceFails', figures);
 }
-const list = (id, items) => { $(id).innerHTML = items.map(t => '<li>' + t + '</li>').join(''); };
+const list = (id, items) => { $(id).innerHTML = items.map(x => '<li>' + x + '</li>').join(''); };
 
 // ---- Buyer view: built only from what a buyer can observe --------------------
 function buyerModel(i) {
   const cut = i.old * i.cut;                       // price cut on the invoice
-  const rework = i.hours * 52 * i.rate;            // own staff time spent checking and fixing
+  const extraHours = i.hours - i.before;           // checking added since AI (negative if it fell)
+  const rework = extraHours * 52 * i.rate;         // cost of that extra checking and fixing
   const gross = i.old * i.labour * i.claim;        // estimated labour cost the vendor removed
-  return { cut, rework, gross, real: cut - rework,
-           net: Math.max(cut - rework, 0), eaten: Math.min(rework, cut), upstream: gross - cut };
+  const eaten = Math.min(Math.max(rework, 0), cut); // part of the price cut used up by extra rework
+  return { cut, extraHours, rework, gross, real: cut - rework,
+           net: cut - eaten, eaten, upstream: gross - cut };
 }
 function renderBuyer() {
-  const i = { old: val('b-old'), cut: frac('b-cut'), hours: val('b-hours'), rate: val('b-rate'),
+  const i = { old: val('b-old'), cut: frac('b-cut'), before: val('b-hours-before'), hours: val('b-hours'), rate: val('b-rate'),
               claim: frac('b-claim'), labour: frac('b-labour') };
   const m = buyerModel(i);
   $('b-t-cut').textContent = num(m.cut);
-  $('b-t-cut-d').textContent = pct(i.cut) + ' of the old price';
+  $('b-t-cut-d').textContent = t('buyer.ofOldPrice', { share: pct(i.cut) });
   $('b-t-rework').textContent = num(m.rework);
-  $('b-t-rework-d').textContent = num(i.hours) + ' hours a week, 52 weeks';
+  $('b-t-rework-d').textContent = m.extraHours >= 0
+    ? t('buyer.reworkMore', { hours: num(m.extraHours) })
+    : t('buyer.reworkLess', { hours: num(-m.extraHours) });
   $('b-t-real').textContent = num(m.real);
-  $('b-t-real-d').textContent = i.old ? signed(m.real / i.old) + ' of the old price' : '';
+  $('b-t-real-d').textContent = i.old ? t('buyer.ofOldPrice', { share: signed(m.real / i.old) }) : '';
   $('b-t-gross').textContent = num(m.gross);
-  $('b-t-gross-d').textContent = pct(i.claim, 0) + ' of the work, ' + pct(i.labour, 0) + ' labour share';
+  $('b-t-gross-d').textContent = t('buyer.grossDetail', { claim: pct(i.claim, 0), labour: pct(i.labour, 0) });
   $('b-status').classList.toggle('on', m.real < 0);
-  $('b-status-text').textContent = 'Once your own rework is counted, you pay ' + num(-m.real) +
-    ' a year more than before AI. The price cut does not cover the checking you now do.';
-  $('b-sub').textContent = m.gross
-    ? 'Of every 100 in labour cost the vendor removed, ' + Math.round(m.net / m.gross * 100) +
-      ' reached you and ' + Math.round(m.eaten / m.gross * 100) + ' was used up by your own rework. ' + (m.upstream < 0
-        ? 'Your price cut is larger than the estimate, so the vendor\'s claim or the labour share is too low.'
-        : Math.round(m.upstream / m.gross * 100) + ' stayed with the vendor and its suppliers.')
-    : 'No work is reported as automated, so there is nothing to split.';
+  $('b-status-text').textContent = t('buyer.status', { amount: num(-m.real) });
+  const of100 = x => Math.round(x / m.gross * 100);
+  $('b-sub').textContent = (m.gross
+    ? t('buyer.split', { reached: of100(m.net), eaten: of100(m.eaten) }) + ' ' +
+      (m.upstream < 0 ? t('buyer.splitOver') : t('buyer.splitUpstream', { upstream: of100(m.upstream) }))
+    : t('buyer.splitNone')) +
+    (m.rework < 0 ? ' ' + t('buyer.checkingFell', { amount: num(-m.rework) }) : '');
   drawSplit('b-', [
-    { name: 'Reached you after rework', amt: m.net, c: 's3', note: 'Your price cut less your own checking.' },
-    { name: 'Lost to your own rework', amt: m.eaten, c: 's2', note: 'Price cut used up by your staff checking and fixing output.' },
-    { name: 'Stayed with the vendor and its suppliers', amt: m.upstream, c: 'rest', note: 'AI running cost, the vendor\'s reviewers, its workers and its margin.' }
-  ], m.gross);
+    part('buyer.part.reached', m.net, 's3'),
+    part('buyer.part.eaten', m.eaten, 's2'),
+    part('buyer.part.upstream', m.upstream, 'rest')
+  ], m.gross, 'balance');
+  const figures = { claim: pct(i.claim, 0), labour: pct(i.labour, 0), gross: num(m.gross), cut: num(m.cut),
+                    upstream: num(m.upstream), hours: num(i.hours), extra: num(m.extraHours), cost: num(m.rework) };
   list('b-ask', [
-    'You say AI now does ' + pct(i.claim, 0) + ' of the work. If labour is ' + pct(i.labour, 0) +
-      ' of your price, that removes about ' + num(m.gross) + ' a year in labour cost. Our price fell by ' + num(m.cut) +
-      (m.upstream > 0 ? '. Where does the other ' + num(m.upstream) + ' go?'
-        : ', which is more than that. Is your figure for the work AI does complete?'),
-    'What does the AI cost you to run for our work each year, and what do your own reviewers cost?',
-    'What share of AI output does a person check before it reaches us? What error rate do you find, and on what sample?',
-    'Our staff spend ' + num(i.hours) + ' hours a week checking and fixing output, about ' + num(m.rework) +
-      ' a year. Will you fix this at source or credit it against the price?',
-    'Will you report these figures every quarter and let us test a random sample ourselves?'
+    t(m.upstream > 0 ? 'buyer.q1' : 'buyer.q1Over', figures),
+    t('buyer.q2'),
+    t('buyer.q3'),
+    t(m.extraHours <= 0 ? 'buyer.q4NoMore' : i.before > 0 ? 'buyer.q4Baseline' : 'buyer.q4', figures),
+    t('buyer.q5')
   ]);
 }
 
@@ -525,7 +644,7 @@ function binomCdf(n, k, p) {                       // P(X <= k), log-space to av
   if (p >= 1) return k >= n ? 1 : 0;
   let lt = n * Math.log(1 - p), max = lt; const terms = [lt], step = Math.log(p / (1 - p));
   for (let j = 1; j <= k; j++) { lt += Math.log((n - j + 1) / j) + step; terms.push(lt); if (lt > max) max = lt; }
-  return Math.min(1, Math.exp(max) * terms.reduce((s, t) => s + Math.exp(t - max), 0));
+  return Math.min(1, Math.exp(max) * terms.reduce((s, x) => s + Math.exp(x - max), 0));
 }
 function upperBound(n, k, alpha) {                 // largest error rate still consistent with k errors in n
   if (k >= n) return 1;
@@ -533,18 +652,22 @@ function upperBound(n, k, alpha) {                 // largest error rate still c
   for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (binomCdf(n, k, mid) > alpha) lo = mid; else hi = mid; }
   return hi;
 }
+function sampleSize(r, k, alpha) {                // fewest items for which k errors still support a rate of r or lower
+  if (k === 0) return Math.ceil(Math.log(alpha) / Math.log(1 - r));
+  let n = k + 1;
+  while (binomCdf(n, k, r) > alpha) n++;
+  return n;
+}
 function renderSample() {
   const alpha = 0.05, r = frac('s-rate');
-  const need = Math.ceil(Math.log(alpha) / Math.log(1 - r));
-  $('s-need').innerHTML = 'Check <b>' + need + '</b> items picked at random. If none is wrong, you can be 95% confident the error rate is ' +
-    pct(r, 0) + ' or lower.';
+  const need = [0, 1, 2, 3].map(k => sampleSize(r, k, alpha));
+  $('s-need').innerHTML = t('sample.need', { n0: need[0], n1: need[1], n2: need[2], n3: need[3], rate: pct(r, 0) });
   const n = Math.min(5000, Math.floor(val('s-n'))), k = Math.floor(val('s-k'));
-  if (n < 1 || k > n) { $('s-result').textContent = 'Enter at least 1 item, and no more errors than items.'; return; }
+  if (n < 1 || k > n) { $('s-result').textContent = t('sample.invalid'); return; }
   const ub = upperBound(n, k, alpha);
   const shownUb = Math.ceil(ub * 1000) / 10;       // round up so the bound is never understated
-  $('s-result').innerHTML = '<b>' + k + '</b> ' + (k === 1 ? 'error' : 'errors') + ' in <b>' + n +
-    '</b>: you can be 95% confident the error rate is no higher than <b>' + shownUb.toFixed(1) + '%</b>. ' +
-    (ub <= r ? 'That is within the ' + pct(r, 0) + ' you set.' : 'That is above the ' + pct(r, 0) + ' you set, so the sample does not support the claim.');
+  $('s-result').innerHTML = t('sample.result', { k, n, errors: t(k === 1 ? 'sample.error' : 'sample.errors'),
+    bound: shownUb.toFixed(1) + '%' }) + ' ' + t(ub <= r ? 'sample.within' : 'sample.above', { rate: pct(r, 0) });
 }
 
 // ---- Worker view: built from what a workforce can observe ---------------------
@@ -554,7 +677,10 @@ function workerModel(i) {
   const net = gross - review - vendors;
   const shared = Math.max(net, 0) * i.share;
   const gone = i.heads * i.auto, kept = gone * i.review;
-  return { gross, review, vendors, net, shared, rest: net - shared, gone, kept, netGone: gone - kept };
+  // The employer's row comes from its costs before and after AI, not as a remainder, so the table can be cross-checked.
+  const costBefore = i.heads * i.cost;
+  const costAfter = costBefore - gross + review + vendors + shared;
+  return { gross, review, vendors, net, shared, rest: costBefore - costAfter, gone, kept, netGone: gone - kept };
 }
 function renderWorkers() {
   const i = { heads: val('w-heads'), cost: val('w-cost'), auto: frac('w-auto'), review: frac('w-review'),
@@ -566,28 +692,26 @@ function renderWorkers() {
   $('w-t-gone').textContent = one(m.gone);
   $('w-t-kept').textContent = one(m.kept);
   $('w-t-net').textContent = one(m.netGone);
-  $('w-t-net-d').textContent = "roles' worth, of " + num(i.heads) + ' before AI';
+  $('w-t-net-d').textContent = t('workers.netDetail', { heads: num(i.heads) });
   $('w-t-back').textContent = Math.round(back * 100);
   $('w-status').classList.toggle('on', m.net <= 0 && m.gross > 0);
-  $('w-status-text').textContent = 'AI running cost and review come to ' + pct(i.ai + i.review, 0) +
-    ' of the labour cost removed. On these figures there is no saving to share.';
+  $('w-status-text').textContent = t('workers.status', { share: pct(i.ai + i.review, 0) });
   $('w-sub').textContent = m.gross
-    ? 'Of every 100 in labour cost removed, ' + Math.round(back * 100) + ' returns to labour: ' +
-      Math.round(m.review / m.gross * 100) + ' as review work and ' + Math.round(m.shared / m.gross * 100) + ' as shared gains.'
-    : 'No work is automated, so there is nothing to split.';
+    ? t('workers.split', { back: Math.round(back * 100), review: Math.round(m.review / m.gross * 100),
+                           shared: Math.round(m.shared / m.gross * 100) })
+    : t('workers.splitNone');
   drawSplit('w-', [
-    { name: 'Review work for people', amt: m.review, c: 's2', note: 'Pay for checking and fixing AI output.' },
-    { name: 'AI vendors', amt: m.vendors, c: 's1', note: 'Models, compute and tooling.' },
-    { name: 'Shared with workers', amt: m.shared, c: 's4', note: 'Pay rises, retraining or redeployment.' },
-    { name: 'Employer and its customers', amt: m.rest, c: 'rest', note: 'Lower prices for customers and added profit.' }
-  ], m.gross);
+    part('workers.part.review', m.review, 's2'),
+    part('workers.part.vendors', m.vendors, 's1'),
+    part('workers.part.shared', m.shared, 's4'),
+    part('workers.part.rest', m.rest, 'rest')
+  ], m.gross, 'routes');
   list('w-ask', [
-    'AI now does ' + pct(i.auto, 0) + ' of this work. That is ' + one(m.gone) + " full-time roles' worth. Which roles change, and by when?",
-    'Checking AI output takes about ' + one(m.kept) + " roles' worth of work. Who does it, is it in their job description, and is it paid as skilled work?",
-    'The net saving is about ' + num(Math.max(m.net, 0)) + ' a year. ' + pct(i.share, 0) + ' is offered to workers, about ' +
-      num(each) + ' per remaining person. How was that share set?',
-    'When AI output is wrong, who is held responsible: the person who reviewed it or the owner of the system?',
-    'Will you share these figures with us every quarter?'
+    t('workers.q1', { share: pct(i.auto, 0), roles: one(m.gone) }),
+    t('workers.q2', { roles: one(m.kept) }),
+    t('workers.q3', { net: num(Math.max(m.net, 0)), share: pct(i.share, 0), each: num(each) }),
+    t('workers.q4'),
+    t('workers.q5')
   ]);
 }
 
@@ -596,9 +720,13 @@ function model(i) {
   const cost = i.price * (1 - i.margin), labour = cost * i.labour;
   const gross = labour * i.auto, vendors = gross * i.ai, review = gross * i.review;
   const net = gross - vendors - review, pool = Math.max(net, 0);
-  const buyer = pool * i.pass, workers = pool * i.workers, provider = net - buyer - workers;
-  const price1 = i.price - buyer, profit1 = i.price * i.margin + provider;
-  return { gross, vendors, review, net, buyer, workers, provider, price1, margin1: price1 > 0 ? profit1 / price1 : 0 };
+  const buyer = pool * i.pass, workers = pool * i.workers;
+  // The provider's row comes from its profit before and after AI, not as a remainder, so the table can be cross-checked.
+  const price1 = i.price - buyer;
+  const cost1 = cost - gross + vendors + review + workers;
+  const profit0 = i.price - cost, profit1 = price1 - cost1;
+  return { gross, vendors, review, net, buyer, workers, provider: profit1 - profit0, price1,
+           margin1: price1 > 0 ? profit1 / price1 : 0 };
 }
 const PRESETS = { keep: { buyershare: 10, workers: 0 }, shared: { buyershare: 40, workers: 10 }, away: { buyershare: 85, workers: 5 } };
 function renderProvider() {
@@ -606,28 +734,27 @@ function renderProvider() {
               ai: frac('ai'), review: frac('review'), pass: frac('buyershare'), workers: frac('workers') };
   const m = model(i);
   $('t-gross').textContent = num(m.gross);
-  $('t-gross-d').textContent = pct(m.gross / i.price) + ' of the contract value';
+  $('t-gross-d').textContent = t('vendor.grossDetail', { share: pct(m.gross / i.price) });
   $('t-net').textContent = num(m.net);
-  $('t-net-d').textContent = m.gross ? pct(m.net / m.gross, 0) + ' of the labour cost removed' : 'Nothing automated';
+  $('t-net-d').textContent = m.gross ? t('vendor.netDetail', { share: pct(m.net / m.gross, 0) }) : t('vendor.netNone');
   $('t-price').textContent = num(m.price1);
-  $('t-price-d').textContent = signed((m.price1 - i.price) / i.price) + ' against ' + num(i.price);
+  $('t-price-d').textContent = t('vendor.priceDetail', { change: signed((m.price1 - i.price) / i.price), price: num(i.price) });
   $('t-margin').textContent = pct(m.margin1);
-  $('t-margin-d').textContent = 'From ' + pct(i.margin) + ' before AI';
+  $('t-margin-d').textContent = t('vendor.marginDetail', { margin: pct(i.margin) });
   $('status').classList.toggle('on', m.net <= 0 && m.gross > 0);
-  $('status-text').textContent = 'AI running cost and review come to ' + pct(i.ai + i.review, 0) +
-    ' of the labour cost removed. There is nothing to share, and the provider absorbs ' + num(-m.net) + ' a year.';
+  $('status-text').textContent = t('vendor.status', { share: pct(i.ai + i.review, 0), amount: num(-m.net) });
   $('split-sub').textContent = m.gross
-    ? 'Of every 100 in labour cost removed, ' + Math.round((m.review + m.workers) / m.gross * 100) +
-      ' returns to labour as review work or shared gains.'
-    : 'Nothing is automated, so there is nothing to split.';
+    ? t('vendor.split', { back: Math.round((m.review + m.workers) / m.gross * 100) })
+    : t('vendor.splitNone');
   drawSplit('p-', [
-    { name: 'AI vendors', amt: m.vendors, c: 's1', note: 'Models, compute and tooling.' },
-    { name: 'Human review', amt: m.review, c: 's2', note: 'People who check and correct AI output.' },
-    { name: 'Buyer', amt: m.buyer, c: 's3', note: 'Lower contract price.' },
-    { name: 'Workers', amt: m.workers, c: 's4', note: 'Pay, retraining or redeployment.' },
-    { name: 'Provider', amt: m.provider, c: 's5', note: 'Added operating profit.' }
-  ], m.gross);
-  $('sens-sub').textContent = 'Everything else held as set. Worker share stays at ' + pct(i.workers, 0) + ' where the total allows it.';
+    part('vendor.part.vendors', m.vendors, 's1'),
+    part('vendor.part.review', m.review, 's2'),
+    part('vendor.part.buyer', m.buyer, 's3'),
+    part('vendor.part.workers', m.workers, 's4'),
+    part('vendor.part.provider', m.provider, 's5')
+  ], m.gross, 'routes');
+  $('labour-eq').textContent = t('vendor.labourAsPrice', { share: pct(i.labour * (1 - i.margin), 0) });
+  $('sens-sub').textContent = t('vendor.sensitivity', { share: pct(i.workers, 0) });
   $('sens-body').innerHTML = [0, 0.2, 0.4, 0.6, 0.8, 1].map(p => {
     const s = model({ ...i, pass: p, workers: Math.min(i.workers, 1 - p) });
     return '<tr><td>' + pct(p, 0) + '</td><td class="n">' + signed((s.price1 - i.price) / i.price) +
@@ -655,12 +782,15 @@ document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('
   $('workers').value = 0;
   ['buyershare', 'workers'].forEach(id => { $(id).value = p[id]; $(id).dispatchEvent(new Event('input', { bubbles: true })); });
 }));
-document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
-  const text = [...$(btn.dataset.copy).children].map((li, n) => (n + 1) + '. ' + li.textContent).join('\n');
-  const done = msg => { const old = 'Copy questions'; btn.textContent = msg; setTimeout(() => { btn.textContent = old; }, 1800); };
-  try { navigator.clipboard.writeText(text).then(() => done('Copied'), () => done('Select the text to copy')); }
-  catch (err) { done('Select the text to copy'); }
-}));
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.textContent = t('copy.label');
+  btn.addEventListener('click', () => {
+    const text = [...$(btn.dataset.copy).children].map((li, n) => (n + 1) + '. ' + li.textContent).join('\n');
+    const done = msg => { btn.textContent = t(msg); setTimeout(() => { btn.textContent = t('copy.label'); }, 1800); };
+    try { navigator.clipboard.writeText(text).then(() => done('copy.done'), () => done('copy.failed')); }
+    catch (err) { done('copy.failed'); }
+  });
+});
 
 // Views are routed on the hash so a link can open one seat directly.
 const VIEWS = ['buyer', 'workers', 'provider'];
