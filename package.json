@@ -1,0 +1,12 @@
+{
+  "name": "ai-dividend-calculator",
+  "private": true,
+  "description": "Tests for the open kit that checks AI vendors' claims. The page itself needs no build step.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/page.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
