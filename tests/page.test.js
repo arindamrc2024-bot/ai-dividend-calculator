@@ -165,6 +165,18 @@ test('the buyer table check says it only confirms the table adds up', () => {
   assert.match(page.text('b-cast'), /^Presentation check: .*balancing figure.*It does not test the estimate\.$/);
 });
 
+// ---- Text kept out of the code, ready for translation --------------------------
+test('every text key the script uses is in the strings block, and none is unused', () => {
+  const strings = JSON.parse(HTML.match(/<script type="application\/json" id="strings">([\s\S]*?)<\/script>/)[1]);
+  const script = HTML.slice(HTML.indexOf('// ---- Text'));
+  const used = new Set([...script.matchAll(/'((?:buyer|sample|workers|vendor|split|check|copy)\.[\w.]+)'/g)].map(m => m[1]));
+  for (const key of [...used]) if (/\.part\./.test(key)) used.add(key + '.note');
+  const missing = [...used].filter(k => !(k in strings));
+  const unused = Object.keys(strings).filter(k => k !== 'locale' && !used.has(k));
+  assert.deepEqual(missing, [], 'keys used by the script but missing from the strings block');
+  assert.deepEqual(unused, [], 'keys in the strings block that the script never uses');
+});
+
 // ---- Page basics --------------------------------------------------------------
 test('without JavaScript the page points to the protocol and method', () => {
   const noscript = HTML.match(/<noscript>([\s\S]*?)<\/noscript>/);
