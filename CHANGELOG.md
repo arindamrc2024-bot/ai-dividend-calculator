@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.3, 31 December 2026
+
+- **Checks under the tables.** In the vendor and worker tabs, the last row (the provider's added profit, or what the employer and its customers keep) is now worked out from costs before and after AI rather than as a remainder, so the check compares two routes. In the buyer tab the check is now called a presentation check and says that its last row is the balancing figure. Before, every check passed by construction.
+- **Rework baseline.** New field for the hours spent checking the same work before AI. Only the checking added since AI counts against the real saving, and the vendor question uses the extra hours.
+- **Labour share.** The buyer tab now says its labour share is a share of the vendor's price; the vendor tab says its figure is a share of cost and shows the share-of-price equivalent.
+- **Sample sizes when errors are allowed.** The page and method.md now give the sample size for allowing 1, 2 or 3 errors (93, 124 and 153 at 5%).
+- **Review status.** method.md now says the method has not yet been independently reviewed.
+- **Without JavaScript,** the page now points to the protocol and the method tables.
+- **Field notes** wording now says there are no notes from tests yet.
+- **Automated tests** in GitHub Actions: SciPy recomputes the method tables, and the page is checked against them.
+- **Translation readiness.** All text the script writes now sits in one strings block, outside the code.
+- With the new "before AI" field at 0, every default result is the same as in v0.2.
+
 ## v0.2, 20 December 2026
 
 - The page now opens with the sample test, followed by the real-saving calculator and the questions for the vendor.
