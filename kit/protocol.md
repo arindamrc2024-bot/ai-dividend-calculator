@@ -6,7 +6,7 @@ This takes about an afternoon. You need a list of the items the AI-enabled servi
 
 1. **Pick one kind of output and one period.** For example, the supplier invoices the service categorised in November. If you mix kinds of output or months, the result is hard to read.
 2. **Write down what "correct" means.** Agree the standard before you look at any item: what a right answer is, what counts as one error, and who decides. Write it at the top of your copy of the sampling sheet. If the standard changes after you have seen the results, the test proves nothing.
-3. **Choose the highest error rate you can accept.** The [live page](https://arindamrc2024-bot.github.io/ai-dividend-calculator/) tells you how many items to check. At 5% you need 59 items, at 10% you need 29, and at 2% you need 149.
+3. **Choose the highest error rate you can accept, and how many errors you will allow.** The [live page](https://arindamrc2024-bot.github.io/ai-dividend-calculator/) tells you how many items to check. If you allow no errors: at 5% you need 59 items, at 10% you need 29, and at 2% you need 149. If you expect a few errors, check more: at 5%, 93 items allow 1 error, 124 allow 2 and 153 allow 3. Decide this before you draw the sample.
 
 ## Draw the sample
 
@@ -17,7 +17,7 @@ This takes about an afternoon. You need a list of the items the AI-enabled servi
 ## Check each item
 
 7. **Judge each item right or wrong** against the standard from step 2, and note the type of error in a few words.
-8. **Record the minutes spent fixing** each wrong item. Over a few weeks this gives you the "hours a week spent checking or fixing" figure that step 2 of the page asks for.
+8. **Record the minutes spent fixing** each wrong item. Over a few weeks this gives you the "hours a week spent checking or fixing the output now" figure that step 2 of the page asks for. Also estimate the hours a week your staff spent checking the same work before AI. Only the extra checking counts against the saving.
 9. **Count the errors.** Enter the items checked and the errors found on the page.
 
 ## Read the result
