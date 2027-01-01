@@ -4,12 +4,14 @@ Write one note per test. Leave out anything that identifies the organisation, it
 
 | Field | Entry |
 |---|---|
+| Who ran the test (the organisation, or someone checking output it published) | |
 | Date of the test | |
 | Kind of organisation (for example: small accounting practice, local charity) | |
 | Kind of service tested (the type of service, not the vendor's name) | |
 | Kind of output and period | |
 | Standard for "correct", agreed before checking | |
 | Highest error rate accepted | |
+| How the sample was drawn (method, and the seed if there is one) | |
 | Items checked | |
 | Errors found | |
 | Error rate the sample supports (95% upper bound) | |

@@ -22,7 +22,7 @@ Concept-stage demo. Every default value is synthetic and describes no real organ
 |---|---|
 | `index.html` | The whole calculator in one file. Open it in a browser. It loads nothing from other sites. |
 | `kit/` | Test protocol, sampling sheet, method, vendor questions and case-note template |
-| `field-notes/` | Where anonymised notes from tests will go, with the rules for publishing them. There are none yet. |
+| `field-notes/` | Notes from tests, with the rules for publishing them. One so far: a test on a public record, in progress. |
 | `tests/` | Automated checks of the page and the method tables (see below) |
 
 The calculator shows the same saving from three seats: the buyer (the default), the people doing the work, and behind the vendor's price. Under each table is a check line. In the vendor and worker tabs, the last row is worked out from costs before and after AI, so the check compares two routes to the same total. In the buyer tab, the last row is the balancing figure, so the check only confirms that the table adds up. Method, worked examples and limits are in [kit/method.md](kit/method.md).

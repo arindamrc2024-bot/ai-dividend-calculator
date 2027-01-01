@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **First field note, plan only.** A test of an AI transcript of a small town's public meeting. The standard, sample size and seeded draw are published before checking, with a salted commitment to the sampled lines. The town is not named; results follow once checked and once the town has seen them.
+- **Publishing rules** now cover tests on public records: the organisation is named only with its written agreement, sees the results first and may reply, and the plan is published before checking starts.
+- **Case-note template** adds who ran the test and how the sample was drawn.
+
 ## v0.3, 31 December 2026
 
 - **Checks under the tables.** In the vendor and worker tabs, the last row (the provider's added profit, or what the employer and its customers keep) is now worked out from costs before and after AI rather than as a remainder, so the check compares two routes. In the buyer tab the check is now called a presentation check and says that its last row is the balancing figure. Before, every check passed by construction.
